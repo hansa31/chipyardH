@@ -1,0 +1,26 @@
+#-----------------------------------------------------------
+# Vivado v2021.2 (64-bit)
+# SW Build 3367213 on Tue Oct 19 02:47:39 MDT 2021
+# IP Build 3369179 on Thu Oct 21 08:25:16 MDT 2021
+# Start of session at: Fri Mar 21 17:08:10 2025
+# Process ID: 1564232
+# Current directory: /home/hansa/Desktop/GemminiChipyard/chipyard/fpga
+# Command line: vivado
+# Log file: /home/hansa/Desktop/GemminiChipyard/chipyard/fpga/vivado.log
+# Journal file: /home/hansa/Desktop/GemminiChipyard/chipyard/fpga/vivado.jou
+# Running On: hansa-OptiPlex-SFF-Plus-7020, OS: Linux, CPU Frequency: 3393.412 MHz, CPU Physical cores: 24, Host memory: 67092 MB
+#-----------------------------------------------------------
+start_gui
+open_project /home/hansa/Desktop/GemminiChipyard/chipyard/fpga/generated-src/chipyard.fpga.vcu118.VCU118FPGATestHarness.RocketVCU118Config/VCU118FPGATestHarness.xpr
+update_compile_order -fileset sources_1
+launch_runs impl_1 -jobs 16
+wait_on_run impl_1
+open_run impl_1
+reset_run synth_1
+launch_runs impl_1 -jobs 16
+wait_on_run impl_1
+create_bd_design "design_1"
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs impl_1 -jobs 16
+wait_on_run impl_1

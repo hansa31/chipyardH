@@ -1,0 +1,18 @@
+#-----------------------------------------------------------
+# Vivado v2021.2 (64-bit)
+# SW Build 3367213 on Tue Oct 19 02:47:39 MDT 2021
+# IP Build 3369179 on Thu Oct 21 08:25:16 MDT 2021
+# Start of session at: Mon Mar 24 19:02:15 2025
+# Process ID: 3461156
+# Current directory: /home/hansa/Desktop/GemminiChipyard/chipyard/fpga
+# Command line: vivado
+# Log file: /home/hansa/Desktop/GemminiChipyard/chipyard/fpga/vivado.log
+# Journal file: /home/hansa/Desktop/GemminiChipyard/chipyard/fpga/vivado.jou
+# Running On: hansa-OptiPlex-SFF-Plus-7020, OS: Linux, CPU Frequency: 3508.914 MHz, CPU Physical cores: 24, Host memory: 67092 MB
+#-----------------------------------------------------------
+start_gui
+open_project /home/hansa/Desktop/VivadoBitstreams/vivado-risc-v/workspace/rocket64b1gem4MBMFP32/vivado-genesys2-riscv/genesys2-riscv.xpr
+update_compile_order -fileset sources_1
+open_bd_design {/home/hansa/Desktop/VivadoBitstreams/vivado-risc-v/workspace/rocket64b1gem4MBMFP32/vivado-genesys2-riscv/genesys2-riscv.srcs/sources_1/bd/riscv/riscv.bd}
+open_run impl_1
+open_bd_design {/home/hansa/Desktop/VivadoBitstreams/vivado-risc-v/workspace/rocket64b1gem4MBMFP32/vivado-genesys2-riscv/genesys2-riscv.srcs/sources_1/bd/riscv/riscv.bd}
