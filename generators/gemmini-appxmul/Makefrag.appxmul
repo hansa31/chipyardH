@@ -1,0 +1,5 @@
+MUL ?= DefaultExact
+
+generate-custom-mul:
+	@echo "[AppxMul] Using $(MUL) as CustomINT8MUL"
+	cp generators/gemmini-appxmul/muls/$(MUL).scala generators/gemmini/src/main/scala/gemmini/CustomINT8MUL.scala

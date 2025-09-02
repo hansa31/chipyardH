@@ -20,6 +20,36 @@ class GemminiRocketConfigHansa extends Config(
   new chipyard.config.WithSystemBusWidth(128) ++
   new chipyard.config.AbstractConfig)
 
+class GemminiRocketConfigHansaINT8gem8 extends Config(
+  new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new chipyard.config.AbstractConfig)
+
+class GemminiRocketConfigHansaINT8gem4 extends Config(
+  new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new chipyard.config.AbstractConfig)
+
+class GemminiRocketConfigHansaFP32gem4 extends Config(
+  new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new chipyard.config.AbstractConfig)
+
+class GemminiRocketConfigHansaFP16gem2 extends Config(
+  new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new chipyard.config.AbstractConfig)
+
+class GemminiRocketConfigHansaINTMBM extends Config(
+  new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new chipyard.config.AbstractConfig)
+
 class GemminiRocketConfigVivadoRiscvTest extends Config(
   new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
   new freechips.rocketchip.rocket.WithNBigCores(1) ++
@@ -32,12 +62,21 @@ class GemminiRocketConfigVivadoRiscvTestINT extends Config(
   new chipyard.config.WithSystemBusWidth(64) ++
   new chipyard.config.AbstractConfig)
 
+// int 16 accumilations
 class GemminiRocketConfigVivadoRiscvTestINT8 extends Config(
   new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
   new freechips.rocketchip.rocket.WithNBigCores(1) ++
   new chipyard.config.WithSystemBusWidth(64) ++
   new chipyard.config.AbstractConfig)
 
+// a config to test the framework usage
+class GemminiRocketConfigApproxMulFramework extends Config(
+  new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNBigCores(1) ++
+  new chipyard.config.WithSystemBusWidth(64) ++
+  new chipyard.config.AbstractConfig)
+
+// int 16 accu
 class GemminiRocketConfigVivadoRiscvTestINT8MBM extends Config(
   new gemmini.GemminiCustomConfig ++                            // use Gemmini systolic array GEMM accelerator
   new freechips.rocketchip.rocket.WithNBigCores(1) ++
@@ -49,6 +88,36 @@ class GemminiRocketConfigVivadoRiscvTestMBM extends Config(
   new freechips.rocketchip.rocket.WithNBigCores(1) ++
   new chipyard.config.WithSystemBusWidth(64) ++
   new chipyard.config.AbstractConfig)
+
+
+
+  // Configs to test out FP16 and BF16
+class GemminiRocketConfigVivadoRiscvTestFP16A extends Config(
+  new gemmini.GemminiFP16DefaultConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNBigCores(1) ++
+  new chipyard.config.WithSystemBusWidth(64) ++
+  new chipyard.config.AbstractConfig)
+
+  // Configs to test out FP16 and BF16
+class GemminiRocketConfigVivadoRiscvTestFP16Ac extends Config(
+  new gemmini.GemminiFP16DefaultConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNBigCores(1) ++
+  new chipyard.config.WithSystemBusWidth(64) ++
+  new chipyard.config.AbstractConfig)
+
+
+class GemminiRocketConfigVivadoRiscvTestBF16 extends Config(
+  new gemmini.GemminiBF16DefaultConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNBigCores(1) ++
+  new chipyard.config.WithSystemBusWidth(64) ++
+  new chipyard.config.AbstractConfig)
+
+class GemminiRocketConfigVivadoRiscvTestFP32 extends Config(
+  new gemmini.GemminiFP32DefaultConfig ++                            // use Gemmini systolic array GEMM accelerator
+  new freechips.rocketchip.rocket.WithNBigCores(1) ++
+  new chipyard.config.WithSystemBusWidth(64) ++
+  new chipyard.config.AbstractConfig)
+
 
 
 
