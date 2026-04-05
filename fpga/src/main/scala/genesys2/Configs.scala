@@ -95,16 +95,62 @@ class RocketGENESYS2Config extends Config(
 class GemminiRocketGENESYS2Config extends Config(
   new gemmini.GemminiCustomConfig ++                      // uses smallGemminiV via customConfig
   new chipyard.config.WithSystemBusWidth(128) ++          // Gemmini DMA needs 128-bit bus
-  new WithFPGAFrequency(35) ++                            // 50MHz for timing closure
+  new WithFPGAFrequency(35) ++                            // 35MHz for timing closure
   new WithGENESYS2Tweaks ++
   new chipyard.RocketConfig
 )
 
 // new gemmini configs for GENESYS2, by hansa, from genesys2-fpga branch
+// 35MHz for INT, and 32MHz for FP, for better timing closure with the larger FP multiplier (Int11uFloatMul) in customConfig
 class GemminiRocketGENESYS2Config2 extends Config(
   new gemmini.GemminiCustomConfig ++                      // uses smallGemminiV via customConfig
   new chipyard.config.WithSystemBusWidth(128) ++          // Gemmini DMA needs 128-bit bus
-  new WithFPGAFrequency(35) ++                            // 50MHz for timing closure
+  new WithFPGAFrequency(32) ++                            // 50MHz for timing closure
+  new WithGENESYS2Tweaks ++
+  new chipyard.RocketConfig
+)
+
+// ============================================================================
+// INT4 / INT6 approximate multiplier batch exploration configs — 30 MHz
+// Four gemmini topologies: {8×8, 16×16} mesh × {INT8, INT16} accumulator.
+// The VerilogMul.v blackbox is swapped per-build by batch_approx_int46_bitstream.sh.
+// Scratchpad/accumulator sizes are validated for power-of-2 entry counts:
+//   8×8 : sp=128KB (4096 entries), INT8-acc=16KB (1024), INT16-acc=32KB (1024)
+//  16×16 : sp=256KB (4096 entries), INT8-acc=32KB (1024), INT16-acc=64KB (1024)
+// ============================================================================
+
+// --- 8×8 mesh, INT8 accumulator (INT4 and INT6 truncated multipliers) ---
+class GemminiRocketGENESYS2Config8x8INT8acc extends Config(
+  new gemmini.GemminiCustomConfig(gemmini.GemminiCustomConfigs.gemmini_8x8_int8acc) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new WithFPGAFrequency(30) ++
+  new WithGENESYS2Tweaks ++
+  new chipyard.RocketConfig
+)
+
+// --- 8×8 mesh, INT16 accumulator (INT6 truncated multipliers) ---
+class GemminiRocketGENESYS2Config8x8INT16acc extends Config(
+  new gemmini.GemminiCustomConfig(gemmini.GemminiCustomConfigs.gemmini_8x8_int16acc) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new WithFPGAFrequency(30) ++
+  new WithGENESYS2Tweaks ++
+  new chipyard.RocketConfig
+)
+
+// --- 16×16 mesh, INT8 accumulator (INT4 and INT6 truncated multipliers) ---
+class GemminiRocketGENESYS2Config16x16INT8acc extends Config(
+  new gemmini.GemminiCustomConfig(gemmini.GemminiCustomConfigs.gemmini_16x16_int8acc) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new WithFPGAFrequency(30) ++
+  new WithGENESYS2Tweaks ++
+  new chipyard.RocketConfig
+)
+
+// --- 16×16 mesh, INT16 accumulator (INT6 truncated multipliers) ---
+class GemminiRocketGENESYS2Config16x16INT16acc extends Config(
+  new gemmini.GemminiCustomConfig(gemmini.GemminiCustomConfigs.gemmini_16x16_int16acc) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new WithFPGAFrequency(30) ++
   new WithGENESYS2Tweaks ++
   new chipyard.RocketConfig
 )
