@@ -4,7 +4,9 @@
 # exit immediately if any command fails
 set -e
 
-chipyard_root="$HOME/Desktop/chipyard"
+#chipyard_root="$HOME/Desktop/chipyard"
+chipyard_root="$HOME/Desktop/GemminiChipyard/chipyard"
+
 
 # the Scala/Chisel config class for the FPGA build
 CONFIG="GemminiRocketGENESYS2Config"      #change this to your config class if you have a custom one, e.g., MyCustomConfig
@@ -33,7 +35,8 @@ cd $chipyard_root
 source env.sh
 
 # source vivado settings to get vivado tools in the path
-source /tools/Xilinx/Vivado/2024.1/settings64.sh
+#source /tools/Xilinx/Vivado/2024.1/settings64.sh
+source /tools/Xilinx/Vivado/2021.2/settings64.sh
 
 # build sdboot
 # Goes into the sdboot directory containing the small ROM program that the FPGA will execute at reset
@@ -53,8 +56,34 @@ make CONFIG=$CONFIG bitstream -j18
 # copy bitstream, dts
 mkdir -p $dest_dir
 mkdir -p $dts_dir
+
+# Copy bitstream and dts to default locations
 cp $generated_dir/obj/*.bit $dest_dir/$CONFIG.bit
 cp $generated_dir/*.dts $dts_dir/$CONFIG.dts
+
+# Optionally copy Vivado outputs (bitstream, reports) to external SSD if running on PC
+ssd_mount="/media/hansa/SanDisk1TBH"
+vivado_reports_dir="$generated_dir/reports"
+ssd_fpga_dir="$ssd_mount/fpga"
+ssd_bitstream_dir="$ssd_fpga_dir/bitstream_copy"
+ssd_dts_dir="$ssd_fpga_dir/dts_copy"
+ssd_reports_dir="$ssd_fpga_dir/reports"
+
+if [ -d "$ssd_mount" ]; then
+    echo "External SSD detected at $ssd_mount. Copying Vivado outputs..."
+    mkdir -p "$ssd_bitstream_dir" "$ssd_dts_dir" "$ssd_reports_dir"
+    cp $generated_dir/obj/*.bit "$ssd_bitstream_dir/$CONFIG.bit"
+    cp $generated_dir/*.dts "$ssd_dts_dir/$CONFIG.dts"
+    # Copy Vivado reports if they exist
+    if [ -d "$vivado_reports_dir" ]; then
+        cp -r "$vivado_reports_dir"/* "$ssd_reports_dir/" || echo "No Vivado reports found to copy."
+    else
+        echo "No Vivado reports directory found at $vivado_reports_dir."
+    fi
+    echo "Copied Vivado outputs to $ssd_fpga_dir."
+else
+    echo "External SSD not detected at $ssd_mount. Skipping SSD copy."
+fi
 
 # compile dts(device tree) -> dtb(device tree blob - binary format of dts) using dtc (device tree compiler)
 # dtc is not installed by default in chipyard conda environment, so check if it exists first
