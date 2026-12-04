@@ -1,0 +1,105 @@
+# Chipyard environment snapshot (2026-12-04)
+
+## Host
+  OS                           Ubuntu 24.04.4 LTS
+  Kernel                       7.0.0-31-generic
+  CPU cores                    32
+  RAM (GB)                     62
+  Free disk at repo (GB)       17
+
+## Repositories (branch @ commit)
+  .                                                  genesys2-fpga @ 0e8a5a3ba5  [git@github.com:hansa31/chipyardH.git]
+  generators/gemmini                                 newV @ ca5481c603  [git@github.com:hansa31/gemminiH.git]
+  generators/gemmini/software/gemmini-rocc-tests     newGemS @ db6c43cc68  [git@github.com:hansa31/gemmini-rocc-testsH.git]
+  generators/gemmini/software/libgemmini              @ 2b0f1cf61f  [https://github.com/ucb-bar/libgemmini.git]
+
+## Submodules: commit RECORDED by this branch (what a fresh clone checks out)
+   prefix '+' = working tree has a different commit checked out; '-' = not initialized
+   14e401b00dc924765b49d089b480bc4e5e917f12 generators/ara (remotes/origin/ara-bump-8-g14e401b)
+   bd02692fe6cb5197df90dc39051d31369ef61fcd generators/bar-fetchers (heads/master)
+  +d2a64f7ca9fd914d9c686cb23edcd32d3465a02e generators/boom (v3.0.0-379-gd2a64f7c)
+   8bcd6b6bc118e7bb493ed7cf2fed0472624f9093 generators/caliptra-aes-acc (heads/main)
+   0d5ffefb70529176e1161a9331dbef52878ed5c7 generators/compress-acc (heads/main)
+   eedd514f55d07d2fb68e312dc2c5fea55b5f2291 generators/constellation (remotes/origin/packaging-2-geedd514)
+   a2584610225ab296c4fb77a66f70eec64908efd0 generators/cva6 (heads/master)
+   6b7dc988a771ff21237b102fd02a1f2d2c2e7b72 generators/diplomacy (remotes/origin/naming)
+   6a6413b526dfdd9150656f235ae75525238b4719 generators/fft-generator (heads/main)
+   ca5481c6033ecf14a3a97cf836af0623c22f292d generators/gemmini (v0.1a-530-gca5481c6)
+   4225367ed282aadd70f4cbd131f6959f4d00c502 generators/hardfloat (remotes/origin/naming)
+   1a030b1d20e0bfb3f8ca250549f4826f1d2b2c32 generators/ibex (heads/main)
+   6fd35bf5a28310c61671fce7309526b56d91e35d generators/icenet (remotes/origin/packaging)
+   0b362f9031a50b5af24d9d9606b8bbddd5bbc00c generators/mempress (heads/main)
+   cfcb5fafcbf07035234a319622a0c4fa47ddef54 generators/nvdla (remotes/origin/chisel3.5fixvsrc-5-gcfcb5fa)
+   2c53d7e9fda1d6bd8f2b04dadb5bf1bfc699ae0b generators/rerocc (remotes/origin/sirius_spadv2-6-g2c53d7e)
+   343e487d2ad58aef8c1c013f9687c65ebc805be1 generators/riscv-sodor (heads/master)
+   33ea77110ca9c28c5c7eb3c6b67ae74096ea8b37 generators/rocc-acc-utils (heads/main)
+   72690b07c0939a58670418b97e5442835b2049b5 generators/rocket-chip (v1.6-695-g72690b07c)
+   c8c14f7b47c3c790022c293bc7e4309f5c5ed523 generators/rocket-chip-blocks (remotes/origin/uart_naming)
+   8e157c808c8ba019b6fdb42232c4e6ac6b11b439 generators/rocket-chip-inclusive-cache (remotes/origin/rc-bump)
+   4ed795bcfb13abc96bdcda94f3eb4b8e110ca822 generators/saturn (remotes/origin/issue_params-5-g4ed795b)
+  +b431fecd326337c60752fa21b81f64325ca7689a generators/shuttle (1.2-1-gb431fec)
+   c94c1e3fa9f7437a3e95f63181cf0f54b8650b3a generators/testchipip (remotes/origin/cosim_fixes)
+   10a351329eb2f8b0ebf29331e0fe911fe3bb5a9b generators/vexiiriscv (heads/master)
+  +141bff735c9b81a6d82a593310d0ca8be903e9a1 sims/firesim (1.20.1-51-g141bff735)
+   c33d8b3e20466b3bdaeba94822281b251070b141 software/baremetal-ide (v1.0.0-86-gc33d8b3)
+   cf8b8f7d82e085b3ecb31865fa40fb3dd62554f2 software/coremark (heads/master)
+   d9b30cdf805133bef9db5f7ecf84ae1ce8124291 software/embench/embench-iot (embench-0.5-48-gd9b30cd)
+   21119e5ce922ff9302f0bc9d2d7349c77f7ac064 software/firemarshal (v1.12.0-274-g21119e5)
+   172265a3c74fc6dcd492cb3753ee21a319cffdcc software/firesim-paper-workloads (172265a)
+   30290c3ed8014577fa2ad234fa1b731a082299fb software/nvdla-workload (heads/master)
+   83e33110472c47aaa762257ed7c053ff1278834c software/spec2017 (heads/master)
+   39234a16247ab1fa234821b251f1f1870c3de343 toolchains/libgloss (heads/master)
+  +de5094a1a901d77ff44f89b38e00fefa15d4018e toolchains/riscv-tools/riscv-isa-sim (dummy-tag-for-ci-storage-1146-gde5094a1)
+   eb9ba216e199a3a93f976246823c7a9653ad5064 toolchains/riscv-tools/riscv-openocd (v20180629-4142-geb9ba216e)
+  +1a52fa44aba49307137ea2ad5263613da33a877b toolchains/riscv-tools/riscv-pk (v1.0.0-126-g1a52fa4)
+   67e123c1ca09533b0cde9b2cfc7b8a1f36155c46 toolchains/riscv-tools/riscv-spike-devices (heads/master)
+  +51de00886cd28a3cf9b85ee306fb2b5ee5ab550e toolchains/riscv-tools/riscv-tests (remotes/origin/hw_watchpoint-367-g51de008)
+   5a193f7cbc41b2000ee177d3e7005bb8f6ebb7d0 toolchains/riscv-tools/riscv-tools-feedstock (1.0.8)
+   44322e2f935d7dac83b7adf8dd270b41a54c6acb tools/DRAMSim2 (v2.2.2-19-g44322e2)
+   4a7cf86960425fbf0b6224865b745ff511dc5742 tools/axe (heads/master)
+   2bcaeae2b9914bd25497ce3c6fa62dc5ca80e09f tools/cde (0.1.2-9-g2bcaeae)
+   ca920240045645a6602b14c7cef2b2b0661b709d tools/circt (firtool-1.100.0-13-gca9202400)
+   a310a157cab6e569d30741eae4ca5592069cab7c tools/dsptools (2019-03-11-SNAPSHOT-149-ga310a15)
+   09156cae09cb37c530322c6005649d2380c3eb0e tools/firrtl2 (2019-03-11-SNAPSHOT-961-g09156cae)
+   ef164009e40ce5a5abe61ebcc11c12ff82e34014 tools/fixedpoint (heads/master)
+   3f8dda6e1c1965537b5801a43c81c287bac4eae4 tools/install-circt (v1.1.1)
+   6ee2309f80a54b404795f227793d2a54e1dfadf8 tools/rocket-dsp-utils (2019-03-11-SNAPSHOT-171-g6ee2309)
+   b2b66a66d51b360e0ae95017774d03377c78c574 tools/torture (remotes/origin/add_loops-12-gb2b66a6)
+  -eca060af456043ded569bbcc8bea49c03bff6911 vlsi/hammer-mentor-plugins
+  !! checked-out != recorded for: generators/boom generators/shuttle sims/firesim toolchains/riscv-tools/riscv-isa-sim toolchains/riscv-tools/riscv-pk toolchains/riscv-tools/riscv-tests    (fix: git submodule update --init <path>)
+
+## Scala / Chisel (from build.sbt + project/build.properties)
+  sbt                          1.8.2
+  Scala                        2.13.12
+  Chisel 6 (default)           6.5.0
+  Chisel 3 (legacy)            3.6.1
+
+## Toolchain (needs 'source env.sh' first)
+  RISCV                        /home/hansa/Desktop/GemminiChipyard/chipyard/.conda-env/riscv-tools
+  CONDA_PREFIX                 /home/hansa/Desktop/GemminiChipyard/chipyard/.conda-env
+  conda                        conda 23.9.0
+  python                       Python 3.10.14
+  java                         openjdk version "20.0.2-internal" 2023-07-18
+  firtool (on PATH)            /home/hansa/Desktop/GemminiChipyard/chipyard/.conda-env/bin/firtool
+  firtool (conda pkg)          1.58.0
+  firtool binary date          2023-11-03
+  firtool pinned (circt.json)  firtool-1.75.0
+  verilator                    Verilator 5.022 2024-02-24 rev conda-forge build 1
+  riscv64-unknown-elf-gcc      riscv64-unknown-elf-gcc (gc891d8dc23e) 13.2.0
+  riscv64-unknown-linux-gnu-gcc riscv64-unknown-linux-gnu-gcc (gc891d8dc23e) 13.2.0
+  spike                        /home/hansa/Desktop/GemminiChipyard/chipyard/.conda-env/riscv-tools/bin/spike
+  dtc                          Version: DTC 1.6.1-g48be9f43-dirty
+  host gcc                     gcc (conda-forge gcc 13.2.0-13) 13.2.0
+  make                         GNU Make 4.4.1
+  git                          git version 2.45.0
+  picocom                      picocom v3.1
+  expect                       expect version 5.45.4
+
+## Xilinx tools installed under /tools/Xilinx
+  /tools/Xilinx/Vivado/2021.2
+  /tools/Xilinx/Vitis_HLS/2021.2
+  vivado on PATH               Vivado v2021.2 (64-bit)
+
+## FireSim
+  firesim (checked out)        1.20.1-65-gb084672c2
+  platforms                    f1 rhsresearch_nitefury_ii vitis xilinx_alveo_u200 xilinx_alveo_u250 xilinx_alveo_u280 xilinx_vcu118 
