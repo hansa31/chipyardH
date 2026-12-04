@@ -38,3 +38,18 @@ fpga/approx_batch_*/
 fpga/scripts/batch_inference_log*.txt
 fpga/scripts/resnet50_only_*.log
 fpga/scripts/RESULTS.md
+
+# Vivado / Xilinx tool debris (created in whatever directory Vivado was launched from)
+vivado*.jou
+vivado*.str
+*.backup.jou
+.Xil/
+webtalk*
+usage_statistics_webtalk.*
+
+# Vivado design checkpoints: 150-200 MB each, above GitHub's 100 MB per-file limit.
+# Keep them locally / on the backup SSD; regenerate with the batch scripts if needed.
+*.dcp
+
+# sbt / JVM scratch
+.java_tmp/

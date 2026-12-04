@@ -3,3 +3,15 @@
 !Makefile
 !verilator.mk
 !dramsim2_ini
+
+# AxSCOPE: local simulation scripts and small matmul test vectors (A/B inputs,
+# GOLD reference, C/C_MBM results) used by bareMetalC/tiled_matmul_ws_test_nfp.c
+!/batch_*.sh
+!/build_original_simulators.sh
+!/*.csv
+
+# AxSCOPE: keep runner scripts + summary CSVs, but not the simulator binaries
+!/original_simulators/
+/original_simulators/*
+!/original_simulators/*.sh
+!/original_simulators/*.csv
